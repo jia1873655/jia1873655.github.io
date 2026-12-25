@@ -1,0 +1,115 @@
+baseURL = "https://jia1873655.github.io/"
+title = "测试手记"
+theme = "PaperMod"
+locale = "zh-Hans-CN"
+defaultContentLanguage = "zh"
+hasCJKLanguage = true
+enableEmoji = true
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+timeZone = "Asia/Shanghai"
+summaryLength = 60
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.highlight]
+    noClasses = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "文章"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "skills"
+    name = "技能"
+    url = "/skills/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "标签"
+    url = "/tags/"
+    weight = 30
+  [[menu.main]]
+    identifier = "about"
+    name = "关于"
+    url = "/about/"
+    weight = 40
+  [[menu.main]]
+    identifier = "search"
+    name = "搜索"
+    url = "/search/"
+    weight = 50
+
+[params]
+  env = "production"
+  title = "测试手记"
+  description = "一份写给软件测试人的个人笔记：测试方法、工具实践，以及可以反复使用的测试技能。"
+  author = "jia1873655"
+  DateFormat = "2006-01-02"
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  disableLangToggle = true
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+  ShowRssButtonInSectionTermList = true
+  UseHugoToc = true
+  disableSpecial1stPost = false
+  disableScrollToTop = false
+  hidemeta = false
+  hideSummary = false
+  ShowToc = true
+  TocOpen = false
+  mainSections = ["posts"]
+
+  [params.homeInfoParams]
+    Title = "把测试经验，写成可复用的方法。"
+    Content = "把一次性的踩坑，整理成下一次可直接复用的检查清单、测试方法和自动化实践。\n\n[开始读文章](/posts/) · [翻开技能库](/skills/)"
+
+  [params.label]
+    text = "测试手记"
+    icon = "favicon.svg"
+    iconHeight = 28
+
+  [params.assets]
+    favicon = "favicon.svg"
+    favicon16x16 = "favicon.svg"
+    favicon32x32 = "favicon.svg"
+    apple_touch_icon = "favicon.svg"
+    theme_color = "#b43c1f"
+
+  [params.editPost]
+    URL = "https://github.com/jia1873655/jia1873655.github.io/edit/main/content"
+    Text = "在 GitHub 编辑"
+    appendFilePath = true
+
+  [params.search]
+    fields = ["title", "tags", "content", "description"]
+    contentlength = 6000
+    limit = 20
+    fuzzy = true
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/jia1873655"

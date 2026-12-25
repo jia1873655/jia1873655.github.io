@@ -1,0 +1,121 @@
+/* =========================================================
+   测试手记 · PaperMod 品牌色与自定义样式
+   修改下面的变量即可整体换色；主题默认样式仍在 themes/PaperMod 中。
+   ========================================================= */
+
+:root {
+  --theme: #f4efe4;
+  --entry: #fffdf7;
+  --primary: #18231c;
+  --secondary: #5a675c;
+  --tertiary: #c7baa4;
+  --content: #2e3a32;
+  --code-bg: #ebe3d4;
+  --code-block-bg: #16211c;
+  --border: #dcd2bf;
+  --radius: 4px;
+  --accent: #b43c1f;
+  --accent-ink: #fff8ed;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  --theme: #101813;
+  --entry: #16201b;
+  --primary: #ede6d7;
+  --secondary: #9da89e;
+  --tertiary: #425347;
+  --content: #d0cabb;
+  --code-bg: #17211b;
+  --code-block-bg: #0c1410;
+  --border: #2a3a30;
+  --accent: #ff8b66;
+  --accent-ink: #27140b;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  border-color: var(--accent);
+}
+
+.md-content a:not(.anchor) {
+  color: var(--accent);
+  text-decoration-color: var(--tertiary);
+}
+
+.md-content a:not(.anchor):hover {
+  color: var(--primary);
+  text-decoration-color: var(--accent);
+}
+
+.callout {
+  margin: 1.6rem 0;
+  padding: 0.85rem 1.05rem 0.9rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+}
+
+.callout-label {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+.callout p {
+  margin: 0.35rem 0;
+}
+
+.callout > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-tip {
+  border-left-color: #2b6b58;
+}
+
+.callout-tip .callout-label {
+  color: #2b6b58;
+}
+
+.callout-warning,
+.callout-caution {
+  border-left-color: #a46f17;
+}
+
+.callout-warning .callout-label,
+.callout-caution .callout-label {
+  color: #a46f17;
+}
+
+:root[data-theme="dark"] .callout-tip {
+  border-left-color: #8acbb1;
+}
+
+:root[data-theme="dark"] .callout-tip .callout-label {
+  color: #8acbb1;
+}
+
+:root[data-theme="dark"] .callout-warning,
+:root[data-theme="dark"] .callout-caution {
+  border-left-color: #e7b74a;
+}
+
+:root[data-theme="dark"] .callout-warning .callout-label,
+:root[data-theme="dark"] .callout-caution .callout-label {
+  color: #e7b74a;
+}

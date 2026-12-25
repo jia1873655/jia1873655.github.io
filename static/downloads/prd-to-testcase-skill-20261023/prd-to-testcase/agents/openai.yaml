@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD To Test Case"
+  short_description: "Generate CSV and OPML test cases from PRDs or screenshots."
+  default_prompt: "Generate test cases from these PRD screenshots or documents, including CSV and OPML outputs."

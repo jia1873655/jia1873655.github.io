@@ -1,0 +1,6 @@
+{{- $type := .Get "type" | default "note" -}}
+{{- $title := .Get "title" | default "提示" -}}
+<div class="callout callout-{{ $type }}" role="note">
+  <p class="callout-label">{{ $title }}</p>
+  {{ .Inner | .Page.RenderString (dict "display" "block") }}
+</div>
