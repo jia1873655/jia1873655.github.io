@@ -85,7 +85,7 @@ summaryLength = 60
 
   [params.homeInfoParams]
     Title = "把测试经验，写成可复用的方法。"
-    Content = "把一次性的踩坑，整理成下一次可直接复用的检查清单、测试方法和自动化实践。\n\n[开始读文章](/posts/) · [翻开技能库](/skills/)"
+    Content = "把一次性的踩坑，整理成下一次可直接复用的检查清单、测试方法和自动化实践。"
 
   [params.label]
     text = "测试手记"

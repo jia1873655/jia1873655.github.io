@@ -1,0 +1,63 @@
+{{- $info := site.Params.homeInfoParams -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $skills := where site.RegularPages "Section" "skills" -}}
+{{- $latestDate := now -}}
+{{- with $posts -}}
+  {{- $latestDate = (index (sort . "Date" "desc") 0).Date -}}
+{{- end -}}
+{{- $title := $info.Title | default "把测试经验，写成可复用的方法。" -}}
+{{- $title = replace $title "，写成" "，<br>写成" -}}
+{{- $title = replace $title "可复用" `<span class="marker">可复用</span>` -}}
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="home-hero-copy">
+    <p class="hero-eyebrow"><span class="hero-eyebrow-line" aria-hidden="true"></span>QA FIELD NOTES / TESTING &amp; SKILLS</p>
+    <h1 id="home-hero-title">{{ $title | safeHTML }}</h1>
+    {{- with $info.Content }}
+    <div class="hero-lead">{{ $.Page.RenderString (dict "display" "block") . }}</div>
+    {{- end }}
+    <div class="hero-actions">
+      <a class="hero-btn hero-btn-primary" href="{{ "/posts/" | relURL }}">开始读文章 <span aria-hidden="true">↗</span></a>
+      <a class="hero-btn hero-btn-text" href="{{ "/skills/" | relURL }}">浏览技能库 <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hero-stats" aria-label="博客内容统计">
+      <div class="hero-stat">
+        <span class="hero-stat-value">{{ printf "%02d" (len $posts) }}</span>
+        <span class="hero-stat-label">篇测试文章</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">{{ printf "%02d" (len $skills) }}</span>
+        <span class="hero-stat-label">份技能手册</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value hero-stat-value-small">{{ $latestDate | time.Format "2006.01.02" }}</span>
+        <span class="hero-stat-label">最近更新</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="field-sheet">
+      <span class="sheet-tape"></span>
+      <div class="sheet-top"><span>QUALITY CHECKLIST</span><span>NO. 001</span></div>
+      <p class="sheet-title">发布前，<br>再确认一遍。</p>
+      <ul class="sheet-list">
+        <li class="is-done"><span class="sheet-box">✓</span>需求边界已确认</li>
+        <li class="is-done"><span class="sheet-box">✓</span>正常路径有覆盖</li>
+        <li class="is-done"><span class="sheet-box">✓</span>异常路径有断言</li>
+        <li><span class="sheet-box"></span>失败现场可复现</li>
+        <li><span class="sheet-box"></span>回归范围已记录</li>
+      </ul>
+      <div class="sheet-foot"><span>STATUS / READY</span><span class="pass-stamp">PASS</span></div>
+    </div>
+    <p class="hero-visual-note">— 每个技能，都从一张检查清单开始。</p>
+  </div>
+</section>
+
+<div class="home-posts-head">
+  <div>
+    <p class="home-posts-kicker"><span class="home-posts-number">01</span><span>TEST NOTES / 测试文章</span></p>
+    <h2 id="home-posts-heading">最近写下的测试笔记</h2>
+  </div>
+  <a class="home-posts-link" href="{{ "/posts/" | relURL }}">全部 {{ printf "%02d" (len $posts) }} 篇 <span aria-hidden="true">→</span></a>
+</div>

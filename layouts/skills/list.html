@@ -1,0 +1,37 @@
+{{- define "main" }}
+
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}
+  <div class="post-description">{{ . | markdownify }}</div>
+  {{- end }}
+</header>
+
+{{- with .Content }}
+<div class="post-content md-content skill-index-intro">{{ . }}</div>
+{{- end }}
+
+<div class="skill-grid skill-grid-all">
+  {{- range $index, $page := .RegularPages.ByWeight }}
+  <a class="skill-card" href="{{ .RelPermalink }}">
+    <span class="skill-card-top">
+      <span class="skill-code">SKILL FILE / {{ printf "%02d" (add $index 1) }}</span>
+      {{- with .Params.level }}
+      <span class="level-badge">{{ . }}</span>
+      {{- end }}
+    </span>
+    {{- with .Params.category }}
+    <span class="skill-category">{{ . }}</span>
+    {{- end }}
+    <h2 class="skill-card-title">{{ .Title }}</h2>
+    <p class="skill-deck">{{ .Description }}</p>
+    <span class="skill-card-foot">
+      <span>更新于 {{ .Date | time.Format "2006.01.02" }} · {{ .ReadingTime }} 分钟</span>
+      <span class="skill-arrow" aria-hidden="true">↗</span>
+    </span>
+  </a>
+  {{- end }}
+</div>
+
+{{- end }}

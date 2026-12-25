@@ -61,8 +61,11 @@ PaperMod 要求 Hugo ≥ v0.158；本项目固定使用 v0.173.1（与 `.github/
 │   ├── about.md                      # 关于页
 │   ├── search.md                     # 搜索页
 │   └── tags/_index.md                # 标签索引页
-├── assets/css/extended/custom.css    # 品牌色、字体、提示框等自定义样式
-├── layouts/shortcodes/callout.html   # Markdown 里的提示框 shortcode
+├── assets/css/extended/custom.css    # 品牌色、首页 Hero、技能卡片、提示框样式
+├── layouts/
+│   ├── _partials/home_info.html      # 首页 Hero：标题、数据统计、检查清单卡片
+│   ├── skills/list.html              # 技能库卡片列表（分类 / 难度 / 更新时间）
+│   └── shortcodes/callout.html       # Markdown 里的提示框 shortcode
 ├── static/
 │   ├── favicon.svg
 │   └── downloads/                    # 可下载的技能包、脚本、辅助文档
@@ -158,6 +161,8 @@ hugo new content content/skills/my-skill.md
 
 - 站点名称、简介、菜单、作者、搜索、编辑链接：`hugo.toml`
 - 品牌色、字体、提示框样式：`assets/css/extended/custom.css`
+- 首页 Hero / 检查清单卡片：`layouts/_partials/home_info.html`
+- 技能库卡片模板：`layouts/skills/list.html`
 - 提示框渲染：`layouts/shortcodes/callout.html`
 - PaperMod 的模板和主题文件在 `themes/PaperMod`，属于 Git submodule；升级主题时用 `git submodule update --remote themes/PaperMod`，不要直接改它，以免更新时被覆盖。
 
